@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap · Ciência da Aprendizagem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f2ee;
+      --ink: #1a1815;
+      --muted: #6b6760;
+      --spine: rgba(26,24,21,0.18);
+
+      --c1-bg: #faeee7;  --c1-border: #993c1d;  --c1-title: #712b13;  --c1-sub: #993c1d;
+      --c2-bg: #eeedfe;  --c2-border: #534ab7;  --c2-title: #3c3489;  --c2-sub: #534ab7;
+      --c3-bg: #e1f5ee;  --c3-border: #0f6e56;  --c3-title: #085041;  --c3-sub: #0f6e56;
+      --c4-bg: #faeedc;  --c4-border: #854f0b;  --c4-title: #633806;  --c4-sub: #854f0b;
+      --c5-bg: #e6f1fb;  --c5-border: #185fa5;  --c5-title: #0c447c;  --c5-sub: #185fa5;
+      --c6-bg: #eaf3de;  --c6-border: #3b6d11;  --c6-title: #27500a;  --c6-sub: #3b6d11;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+    }
+
+    /* ── header ── */
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 0;
+      text-align: center;
+    }
+    header .eyebrow {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+    }
+    header p.intro {
+      margin-top: 18px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+
+    /* ── spine container ── */
+    .roadmap {
+      max-width: 720px;
+      margin: 56px auto 80px;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    /* vertical dashed spine */
+    .roadmap::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0; bottom: 0;
+      width: 1px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--spine) 0px,
+        var(--spine) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+      pointer-events: none;
+    }
+
+    /* ── section card ── */
+    .section {
+      position: relative;
+      margin-bottom: 12px;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 20px 26px 18px;
+      border: 0.5px solid;
+      transition: transform .18s ease, box-shadow .18s ease;
+      z-index: 1;
+    }
+    .section:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.08);
+    }
+    .section .num {
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: .55;
+      margin-bottom: 4px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .section .authors {
+      font-size: 12px;
+      font-weight: 300;
+      opacity: .8;
+      line-height: 1.5;
+    }
+
+    /* colour variants */
+    .s1 { background: var(--c1-bg); border-color: var(--c1-border); }
+    .s1 h2 { color: var(--c1-title); }
+    .s1 .authors { color: var(--c1-sub); }
+    .s2 { background: var(--c2-bg); border-color: var(--c2-border); }
+    .s2 h2 { color: var(--c2-title); }
+    .s2 .authors { color: var(--c2-sub); }
+    .s3 { background: var(--c3-bg); border-color: var(--c3-border); }
+    .s3 h2 { color: var(--c3-title); }
+    .s3 .authors { color: var(--c3-sub); }
+    .s4 { background: var(--c4-bg); border-color: var(--c4-border); }
+    .s4 h2 { color: var(--c4-title); }
+    .s4 .authors { color: var(--c4-sub); }
+    .s5 { background: var(--c5-bg); border-color: var(--c5-border); }
+    .s5 h2 { color: var(--c5-title); }
+    .s5 .authors { color: var(--c5-sub); }
+    .s6 { background: var(--c6-bg); border-color: var(--c6-border); }
+    .s6 h2 { color: var(--c6-title); }
+    .s6 .authors { color: var(--c6-sub); }
+
+    /* ── detail panels (bullets / steps / chips) ── */
+    .details {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0,0,0,.08);
+      animation: fadeIn .22s ease;
+    }
+    .details.open { display: flex; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+
+    .bullets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bullet-card {
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(0,0,0,.1);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #3d3d3a;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .step-chip {
+      background: rgba(255,255,255,.6);
+      border: 1px solid;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .step-arrow {
+      font-size: 13px;
+      opacity: .5;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: rgba(255,255,255,.6);
+      border: 1px solid;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .conclusion {
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+      border: 0.5px solid;
+    }
+
+    /* colour for inner elements */
+    .s1 .step-chip, .s1 .chip, .s1 .conclusion { border-color: var(--c1-border); color: var(--c1-sub); }
+    .s1 .conclusion { background: var(--c1-bg); }
+    .s2 .step-chip, .s2 .chip, .s2 .conclusion { border-color: var(--c2-border); color: var(--c2-sub); }
+    .s2 .conclusion { background: var(--c2-bg); }
+    .s3 .step-chip, .s3 .chip, .s3 .conclusion { border-color: var(--c3-border); color: var(--c3-sub); }
+    .s3 .conclusion { background: var(--c3-bg); }
+    .s4 .step-chip, .s4 .chip, .s4 .conclusion { border-color: var(--c4-border); color: var(--c4-sub); }
+    .s4 .conclusion { background: var(--c4-bg); }
+    .s5 .step-chip, .s5 .chip, .s5 .conclusion { border-color: var(--c5-border); color: var(--c5-sub); }
+    .s5 .conclusion { background: var(--c5-bg); }
+    .s6 .step-chip, .s6 .chip, .s6 .conclusion { border-color: var(--c6-border); color: var(--c6-sub); }
+    .s6 .conclusion { background: var(--c6-bg); }
+
+    /* ── arrow connector ── */
+    .connector {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .connector svg { display: block; }
+
+    /* ── toggle hint ── */
+    .toggle-hint {
+      position: absolute;
+      top: 18px; right: 20px;
+      font-size: 17px;
+      opacity: .35;
+      transition: opacity .2s, transform .2s;
+      user-select: none;
+      pointer-events: none;
+    }
+    .section.open .toggle-hint {
+      opacity: .55;
+      transform: rotate(180deg);
+    }
+
+    /* ── modal overlay (AI answer) ── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,24,21,.45);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    #overlay.show { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px 14px 10px 10px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 75vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 80px rgba(0,0,0,.25);
+      padding: 28px 28px 32px;
+      animation: slideUp .28s cubic-bezier(.16,1,.3,1);
+    }
+    @keyframes slideUp { from { transform: translateY(40px); opacity:0; } to { transform:none; opacity:1; } }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .modal-header .q {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.5;
+      max-width: 90%;
+    }
+    #closeBtn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--muted);
+      line-height: 1;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+    #answer {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #2a2a28;
+      white-space: pre-wrap;
+    }
+    .loading-dots { display: flex; gap: 5px; margin-top: 8px; }
+    .loading-dots span {
+      width: 7px; height: 7px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: .2s; }
+    .loading-dots span:nth-child(3) { animation-delay: .4s; }
+    @keyframes bounce {
+      0%,80%,100% { transform: scale(.6); opacity:.4; }
+      40% { transform: scale(1); opacity:1; }
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 520px) {
+      .bullets { grid-template-columns: 1fr; }
+      .steps { gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Roadmap</p>
+  <h1>Ciência da Aprendizagem</h1>
+  <p class="intro">Uma síntese das teorias fundamentais sobre como o cérebro aprende — do limite cognitivo à validação empírica. Clique em cada bloco para explorar os detalhes.</p>
+</header>
+
+<div class="roadmap">
+
+  <!-- ① LIMITES BIOLÓGICOS -->
+  <div class="section s1" id="s1" onclick="toggleSection('s1','Explique a teoria da carga cognitiva de Sweller e suas implicações para o ensino')">
+    <span class="toggle-hint">⌃</span>
+    <div class="num">01</div>
+    <h2>Limites biológicos do cérebro</h2>
+    <p class="authors">Sweller · Kirschner — memória de trabalho é limitada e sobrecarregável</p>
+    <div class="details" id="d-s1">
+      <div class="bullets">
+        <div class="bullet-card">Alunos não aprendem explorando sozinhos no início</div>
+        <div class="bullet-card">Reduzir carga irrelevante é essencial</div>
+      </div>
+      <div class="conclusion">→ Ensino claro, guiado e sequencial</div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <svg width="20" height="32" viewBox="0 0 20 32">
+      <line x1="10" y1="0" x2="10" y2="22" stroke="#73726c" stroke-width="1.5"/>
+      <polyline points="4,17 10,25 16,17" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- ② CONSTRUÇÃO DO CONHECIMENTO -->
+  <div class="section s2" id="s2" onclick="toggleSection('s2','Como funciona a construção de esquemas na memória de longo prazo segundo Sweller e Clark?')">
+    <span class="toggle-hint">⌃</span>
+    <div class="num">02</div>
+    <h2>Construção do conhecimento</h2>
+    <p class="authors">Sweller · Clark — aprender = construir esquemas na memória de longo prazo</p>
+    <div class="details" id="d-s2">
+      <div class="bullets">
+        <div class="bullet-card">Novas informações se conectam ao conhecimento prévio</div>
+        <div class="bullet-card">Repetição estruturada leva à automatização</div>
+      </div>
+      <div class="conclusion">→ Ativar pré-requisitos + construir passo a passo</div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <svg width="20" height="32" viewBox="0 0 20 32">
+      <line x1="10" y1="0" x2="10" y2="22" stroke="#73726c" stroke-width="1.5"/>
+      <polyline points="4,17 10,25 16,17" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- ③ INSTRUÇÃO EXPLÍCITA -->
+  <div class="section s3" id="s3" onclick="toggleSection('s3','Quais são os princípios de instrução de Rosenshine e como aplicá-los?')">
+    <span class="toggle-hint">⌃</span>
+    <div class="num">03</div>
+    <h2>Instrução explícita</h2>
+    <p class="authors">Rosenshine — resposta pedagógica direta ao funcionamento cognitivo</p>
+    <div class="details" id="d-s3">
+      <div class="steps">
+        <div class="step-chip">Revisão<br>prévia</div>
+        <span class="step-arrow">→</span>
+        <div class="step-chip">Pequenos<br>passos</div>
+        <span class="step-arrow">→</span>
+        <div class="step-chip">Modelagem<br>do professor</div>
+        <span class="step-arrow">→</span>
+        <div class="step-chip">Prática<br>guiada</div>
+        <span class="step-arrow">→</span>
+        <div class="step-chip">Prática<br>independente</div>
+      </div>
+      <div class="conclusion">→ Ensino altamente estruturado e intencional</div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <svg width="20" height="32" viewBox="0 0 20 32">
+      <line x1="10" y1="0" x2="10" y2="22" stroke="#73726c" stroke-width="1.5"/>
+      <polyline points="4,17 10,25 16,17" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- ④ IMPLEMENTAÇÃO FORTE -->
+  <div class="section s4" id="s4" onclick="toggleSection('s4','O que é o Direct Instruction de Engelmann e por que é considerado rigoroso?')">
+    <span class="toggle-hint">⌃</span>
+    <div class="num">04</div>
+    <h2>Implementação forte</h2>
+    <p class="authors">Engelmann — se o aluno não aprendeu, o ensino falhou</p>
+    <div class="details" id="d-s4">
+      <div class="bullets">
+        <div class="bullet-card">Sequência planejada</div>
+        <div class="bullet-card">Linguagem precisa, sem ambiguidade</div>
+        <div class="bullet-card">Feedback imediato</div>
+      </div>
+      <div class="conclusion">→ Ensino engenheirado com alta previsibilidade</div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <svg width="20" height="32" viewBox="0 0 20 32">
+      <line x1="10" y1="0" x2="10" y2="22" stroke="#73726c" stroke-width="1.5"/>
+      <polyline points="4,17 10,25 16,17" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- ⑤ MECANISMOS DE APRENDIZAGEM -->
+  <div class="section s5" id="s5" onclick="toggleSection('s5','O que são recuperação ativa, repetição espaçada e interleaving? Como usar em sala?')">
+    <span class="toggle-hint">⌃</span>
+    <div class="num">05</div>
+    <h2>Mecanismos reais de aprendizagem</h2>
+    <p class="authors">Psicologia cognitiva — aprender = forçar o cérebro a recuperar e usar</p>
+    <div class="details" id="d-s5">
+      <div class="chips">
+        <div class="chip">Recuperação ativa</div>
+        <div class="chip">Repetição espaçada</div>
+        <div class="chip">Interleaving</div>
+        <div class="chip">Feedback corretivo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <svg width="20" height="32" viewBox="0 0 20 32">
+      <line x1="10" y1="0" x2="10" y2="22" stroke="#73726c" stroke-width="1.5"/>
+      <polyline points="4,17 10,25 16,17" fill="none" stroke="#73726c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- ⑥ VALIDAÇÃO EMPÍRICA -->
+  <div class="section s6" id="s6" onclick="toggleSection('s6','Quais práticas têm maior impacto na aprendizagem segundo o Visible Learning de Hattie?')">
+    <span class="toggle-hint">⌃</span>
+    <div class="num">06</div>
+    <h2>Validação empírica · Hattie</h2>
+    <p class="authors">Visible Learning confirma o modelo</p>
+    <div class="details" id="d-s6">
+      <div class="conclusion">Meta-análises de centenas de estudos validam as estratégias acima como as de maior impacto mensurável na aprendizagem.</div>
+    </div>
+  </div>
+
+</div><!-- /roadmap -->
+
+<!-- AI Modal -->
+<div id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="q" id="modalQ"></span>
+      <button id="closeBtn" onclick="closeModal()">×</button>
+    </div>
+    <div id="answer"></div>
+  </div>
+</div>
+
+<script>
+  function toggleSection(id, prompt) {
+    const sec = document.getElementById(id);
+    const det = document.getElementById('d-' + id);
+    const isOpen = sec.classList.contains('open');
+
+    // close all
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('open'));
+    document.querySelectorAll('.details').forEach(d => d.classList.remove('open'));
+
+    if (!isOpen) {
+      sec.classList.add('open');
+      det.classList.add('open');
+    }
+  }
+
+  // Prevent modal from firing when clicking section header directly
+  // (modal kept for future Claude API integration if desired)
+  document.querySelectorAll('.section').forEach(sec => {
+    sec.addEventListener('click', function(e) {
+      // detail panel toggle already handled by onclick on section
+    });
+  });
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('show');
+    document.getElementById('answer').innerHTML = '';
+  }
+
+  document.getElementById('overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Stagger entrance animation
+  const sections = document.querySelectorAll('.section, .connector');
+  sections.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity .4s ease, transform .4s ease';
+    setTimeout(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }, 80 + i * 60);
+  });
+</script>
+
+</body>
+</html>
